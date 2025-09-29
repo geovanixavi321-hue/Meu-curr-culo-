@@ -1,0 +1,164 @@
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo de Geovani Xavier</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #141414, #2b2b2b);
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #333333;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #00bfff;
+            object-fit: cover;
+            display: block;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00bfff;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background-color: #444444;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .tab:hover {
+            background-color: #00bfff;
+        }
+
+        .tab-active {
+            background-color: #00bfff;
+            color: #141414;
+            font-weight: bold;
+        }
+
+        /* Animação para transição */
+        .section {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #00bfff;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+
+    <script>
+        function showSection(section, el) {
+            const sections = document.querySelectorAll('.section');
+            const tabs = document.querySelectorAll('.tab');
+
+            sections.forEach(s => {
+                s.classList.remove('active');
+            });
+
+            tabs.forEach(t => t.classList.remove('tab-active'));
+
+            document.getElementById(section).classList.add('active');
+            el.classList.add('tab-active');
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelector(".tab").classList.add("tab-active");
+        });
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <img src="foto.jpg" alt="Foto de Geovani Xavier" class="photo">
+
+        <h1>Geovani V.S. Xavier</h1>
+
+        <div class="tabs">
+            <div class="tab" onclick="showSection('biografia', this)">Biografia</div>
+            <div class="tab" onclick="showSection('publicidade', this)">Publicidade</div>
+            <div class="tab" onclick="showSection('contato', this)">Contato</div>
+        </div>
+
+        <!-- Seção de Biografia -->
+        <div id="biografia" class="section active">
+            <h2>Sobre Mim</h2>
+            <p>Meu nome é Geovani Vilhena Sousa Xavier, tenho 19 anos, moro em Castanhal-PA. Faço faculdade de ADS (Análise e Desenvolvimento de Sistemas) na universidade de Castanhal (Estácio), estou no segundo semestre.</p>
+
+            <h2>Cursos Finalizados</h2>
+            <ul>
+                <li>INTRODUÇÃO A PROGRAMAÇÃO DE COMPUTADORES.</li>
+                <li>PENSAMENTO COMPUTACIONAL.</li>
+                <li>FUNDAMENTOS DE REDES DE COMPUTADORES.</li>
+                <li>INTRODUÇÃO A SEGURANÇA DA INFORMAÇÃO.</li>
+            </ul>
+        </div>
+
+        <!-- Seção de Publicidade -->
+        <div id="publicidade" class="section">
+            <h2>Experiência em Publicidade</h2>
+            <ul>
+                <li>Desenvolvedor Web | Aprendiz (Presente)</li>
+                <li>Informática (Básico e Avançado) - MULT FAEL</li>
+                <li>INTRODUÇÃO A PROGRAMAÇÃO DE COMPUTADORES (Presente)</li>
+                <li>PENSAMENTO COMPUTACIONAL (Presente)</li>
+            </ul>
+        </div>
+
+        <!-- Seção de Contato -->
+        <div id="contato" class="section">
+            <h2>Contato</h2>
+            <p>Email: geovanixavi321@gmail.com</p>
+            <p>WhatsApp: +55 (91) 98154-4445</p>
+        </div>
+
+        <footer>
+            &copy; 2025 Geovani V.S. Xavier
+        </footer>
+    </div>
+
+</body>
+
+</html>
